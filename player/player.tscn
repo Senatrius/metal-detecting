@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://datklwva1waww"]
+
+[ext_resource type="Script" uid="uid://w1c6era81iyj" path="res://player/player_controller.gd" id="1_oul6g"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_errlg"]
+height = 1.75
+
+[node name="Player" type="CharacterBody3D" unique_id=345464920]
+script = ExtResource("1_oul6g")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=606680001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_errlg")
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=558439970]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="Camera" type="Camera3D" parent="CameraPivot" unique_id=658176326]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.18247521)
+current = true
+fov = 78.2
+
+[node name="RayCast3D" type="RayCast3D" parent="CameraPivot/Camera" unique_id=1660094418]
+unique_name_in_owner = true
+target_position = Vector3(0, 0, -6)
+
+[node name="VoxelViewer" type="VoxelViewer" parent="CameraPivot/Camera" unique_id=1217642572]

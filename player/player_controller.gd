@@ -5,7 +5,7 @@ extends CharacterBody3D
 @export var jump_velocity: float = 4.5
 @export var mouse_sensitivity: float = 0.002
 @export var raycast_range: float = 12.0
-@export var shovel_radius: float = 1.0
+@export var shovel_radius: float = 6
 
 @onready var pivot: Node3D = %CameraPivot
 @onready var camera: Camera3D = %Camera
@@ -69,3 +69,5 @@ func _interact() -> void:
 	var local_position = terrain.to_local(hit_position)
 
 	voxel_tool.do_sphere(local_position, shovel_radius)
+
+	voxel_tool.smooth_sphere(local_position, shovel_radius * 1.5, 1)

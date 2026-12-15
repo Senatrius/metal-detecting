@@ -12,6 +12,7 @@ config_version=5
 
 config/name="MetalHarvest"
 run/main_scene="uid://s3fl78uymvpw"
+config/custom_user_dir_name="DigTest"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 

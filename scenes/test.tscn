@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://s3fl78uymvpw"]
 
-[ext_resource type="Shader" uid="uid://ddr2yyiip3bdp" path="res://shaders/voxel_sticher.gdshader" id="1_errlg"]
 [ext_resource type="Script" uid="uid://8fgm0f36rhjy" path="res://scenes/test.gd" id="1_iyx0m"]
 [ext_resource type="PackedScene" uid="uid://datklwva1waww" path="res://player/player.tscn" id="2_bl13t"]
 
@@ -17,25 +16,13 @@ background_mode = 2
 sky = SubResource("Sky_errlg")
 glow_enabled = true
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_jtydn"]
-render_priority = 0
-shader = ExtResource("1_errlg")
-shader_parameter/u_transition_mask = 0
-shader_parameter/u_lod_fade = Vector2(0, 0)
+[sub_resource type="VoxelStreamSQLite" id="VoxelStreamSQLite_bl13t"]
+database_path = "user://excavation_test.sqlite"
+compression_mode = 2
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_74lek"]
-noise_type = 0
-frequency = 0.0013
-fractal_type = 3
-fractal_octaves = 2
-fractal_lacunarity = 4.82
-fractal_gain = 0.28
+[sub_resource type="VoxelGeneratorFlat" id="VoxelGeneratorFlat_bl13t"]
 
-[sub_resource type="VoxelGeneratorNoise" id="VoxelGeneratorNoise_mkvt2"]
-noise = SubResource("FastNoiseLite_74lek")
-height_range = 100.0
-
-[sub_resource type="VoxelMesherTransvoxel" id="VoxelMesherTransvoxel_4x4an"]
+[sub_resource type="VoxelMesherTransvoxel" id="VoxelMesherTransvoxel_bl13t"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_g1dw6"]
 
@@ -53,7 +40,7 @@ _data = {
 script = ExtResource("1_iyx0m")
 
 [node name="Player" parent="." unique_id=345464920 node_paths=PackedStringArray("terrain") instance=ExtResource("2_bl13t")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.19471, -18.219687, -80.7667)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34215546, 15.670349, -18.31287)
 terrain = NodePath("../VoxelLodTerrain")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=185231535]
@@ -64,13 +51,14 @@ transform = Transform3D(-0.6691307, -0.20857601, 0.71327436, 0, 0.9598053, 0.280
 light_color = Color(0.99999934, 0.99375576, 0.4317551, 1)
 shadow_enabled = true
 
-[node name="VoxelLodTerrain" type="VoxelLodTerrain" parent="." unique_id=1239389832]
-lod_count = 5
-material = SubResource("ShaderMaterial_jtydn")
+[node name="VoxelLodTerrain" type="VoxelLodTerrain" parent="." unique_id=2109131757]
+lod_count = 3
 threaded_update_enabled = true
 streaming_system = 1
-generator = SubResource("VoxelGeneratorNoise_mkvt2")
-mesher = SubResource("VoxelMesherTransvoxel_4x4an")
+stream = SubResource("VoxelStreamSQLite_bl13t")
+generator = SubResource("VoxelGeneratorFlat_bl13t")
+mesher = SubResource("VoxelMesherTransvoxel_bl13t")
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0.06315422, 0)
 
 [node name="VoxelModifierMesh" type="VoxelModifierMesh" parent="VoxelLodTerrain" unique_id=963739381]
 mesh_sdf = SubResource("VoxelMeshSDF_bl13t")

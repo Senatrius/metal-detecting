@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://s3fl78uymvpw"]
+
+[ext_resource type="Shader" uid="uid://ddr2yyiip3bdp" path="res://shaders/voxel_sticher.gdshader" id="1_errlg"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ij1v8"]
+sky_top_color = Color(0.44201753, 0.45093077, 0.44874102, 1)
+sky_horizon_color = Color(0.67867684, 0.6731551, 0.6636077, 1)
+ground_horizon_color = Color(0.67867684, 0.6731551, 0.6636077, 1)
+
+[sub_resource type="Sky" id="Sky_errlg"]
+sky_material = SubResource("ProceduralSkyMaterial_ij1v8")
+
+[sub_resource type="Environment" id="Environment_bl13t"]
+background_mode = 2
+sky = SubResource("Sky_errlg")
+glow_enabled = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jtydn"]
+render_priority = 0
+shader = ExtResource("1_errlg")
+shader_parameter/u_transition_mask = 0
+shader_parameter/u_lod_fade = Vector2(0, 0)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_74lek"]
+frequency = 0.0076
+fractal_octaves = 4
+
+[sub_resource type="VoxelGeneratorNoise" id="VoxelGeneratorNoise_mkvt2"]
+noise = SubResource("FastNoiseLite_74lek")
+height_range = 100.0
+
+[sub_resource type="VoxelMesherTransvoxel" id="VoxelMesherTransvoxel_4x4an"]
+
+[node name="Test" type="Node3D" unique_id=340772216]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=185231535]
+environment = SubResource("Environment_bl13t")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1625107754]
+transform = Transform3D(-0.6691307, -0.20857601, 0.71327436, 0, 0.9598053, 0.2806667, -0.7431448, 0.1878027, -0.64223516, 0, 0, 0)
+light_color = Color(0.99999934, 0.99375576, 0.4317551, 1)
+shadow_enabled = true
+
+[node name="VoxelLodTerrain" type="VoxelLodTerrain" parent="." unique_id=1239389832]
+lod_count = 5
+material = SubResource("ShaderMaterial_jtydn")
+threaded_update_enabled = true
+streaming_system = 1
+generator = SubResource("VoxelGeneratorNoise_mkvt2")
+mesher = SubResource("VoxelMesherTransvoxel_4x4an")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1567134680]
+transform = Transform3D(1, 0, 0, 0, 0.96839195, 0.24943347, 0, -0.24943347, 0.96839195, -43.250862, 21.536573, 23.254791)
+
+[node name="VoxelViewer" type="VoxelViewer" parent="Camera3D" unique_id=1926965907]
+enabled_in_editor = true
